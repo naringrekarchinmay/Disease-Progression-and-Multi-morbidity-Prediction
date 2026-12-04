@@ -67,10 +67,54 @@ sequence model's, seed 42, with its paired bootstrap 95% CI.
 - `research/lab_version_xgb.py` (XGBoost)
 - `research/lab_version_ci.py` (scoring, loads neither library)
 
-## 2. Results
+## 2. Results (run 2026-12-03; torch 12 min, XGBoost 40 s, scoring 2 min)
 
-(Filled in after the run.)
+**Checks.**
+- XGBoost default seed 42 reproduced the task 23 predictions in both panel versions (max gap 0).
+- The GRU default seed 42 through the new code path reproduced task 24 exactly (max gap 0).
+- The original-version rows reproduce Table 2 (tuned XGBoost 0.8286, GRU 0.8222, D 0.0064 [0.0034, 0.0096]).
+- Panel sequences: 1,688,410 events and 24 lab tokens, against 2,127,058 events and 44 lab tokens in
+  `original`.
+
+**AUROC, seed 42, tuned settings [95% CI]:**
+
+| Model | original | panel | panel_w |
+|---|---|---|---|
+| XGBoost | 0.8286 [0.8210, 0.8361] | 0.8265 [0.8188, 0.8339] | 0.8278 [0.8200, 0.8352] |
+| GRU | 0.8222 [0.8142, 0.8296] | 0.8143 [0.8062, 0.8219] | 0.8115 [0.8030, 0.8193] |
+| Transformer | 0.8193 [0.8115, 0.8267] | 0.8101 [0.8019, 0.8179] | 0.8061 [0.7977, 0.8140] |
+
+Default settings follow the same pattern. Default AUROC by version (original / panel / panel_w):
+- XGBoost: 0.8276 / 0.8267 / 0.8284
+- GRU: 0.8207 / 0.8111 / 0.8066
+- Transformer: 0.8128 / 0.8043 / 0.8026
+
+**Brier (tuned)**, original / panel / panel_w:
+- XGBoost: 0.1661 / 0.1671 / 0.1667
+- GRU: 0.1694 / 0.1734 / 0.1745
+- Transformer: 0.1709 / 0.1749 / 0.1775
+
+**RQ1 rule per version (D = tuned XGBoost − better tuned sequence model, which is the GRU in every
+version):**
+- original: 0.0064 [0.0034, 0.0096]
+- panel: 0.0122 [0.0089, 0.0158]
+- panel_w: 0.0163 [0.0125, 0.0204]
+
+Every CI lies above 0, so **RQ1's answer holds in all three versions**. DeLong p < .001 throughout.
+XGBoost is ahead of both sequence models at all 5 seeds in every version and setting. The seed SD of
+sequence-model AUROC is 0.0005 to 0.0018.
+
+**Reading.**
+- Removing the test-ordering leak barely moves XGBoost (−0.0021 to −0.0008 tuned) but costs the
+  sequence models about 0.008 to 0.013 AUROC. The lead roughly doubles (tuned) to triples (default).
+- So the original Table 2 understated XGBoost's lead. The GRU and Transformer gained more from the leak
+  than XGBoost did.
+- A likely reason, **not tested**: XGBoost has summary features that the sequence models lack, the
+  Charlson index and the baseline condition count (SHAP ranks 1 and 2, task 30). These carry the same
+  lifetime-diagnosis signal, so XGBoost does not need the lab tokens.
+- **Caveat:** the tuned settings came from the search on `original` (as pre-registered). A per-version
+  search might narrow the gap somewhat. The default rows show the same pattern without any tuning.
 
 ## 3. Deviations
 
-None yet.
+None. The protocol ran as written.
