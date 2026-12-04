@@ -109,9 +109,10 @@ sequence-model AUROC is 0.0005 to 0.0018.
   sequence models about 0.008 to 0.013 AUROC. The lead roughly doubles (tuned) to triples (default).
 - So the original Table 2 understated XGBoost's lead. The GRU and Transformer gained more from the leak
   than XGBoost did.
-- A likely reason, **not tested**: XGBoost has summary features that the sequence models lack, the
-  Charlson index and the baseline condition count (SHAP ranks 1 and 2, task 30). These carry the same
-  lifetime-diagnosis signal, so XGBoost does not need the lab tokens.
+- A possible reason, **not tested**: XGBoost reads the Charlson index (SHAP rank 2, task 30), an
+  undated lifetime value that the sequence models never see. Their only static inputs are age and sex.
+  Charlson could stand in for the lifetime-diagnosis signal once the lab tokens lose it. The baseline
+  condition count is not a candidate, because the sequence models can count diagnosis tokens.
 - **Caveat:** the tuned settings came from the search on `original` (as pre-registered). A per-version
   search might narrow the gap somewhat. The default rows show the same pattern without any tuning.
 
