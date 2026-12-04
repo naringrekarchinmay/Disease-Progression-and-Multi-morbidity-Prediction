@@ -1,0 +1,19 @@
+family,mean_abs_shap,share,lab_version
+age,0.3802362,0.14315216,original
+demographics and vitals,0.06760012,0.025450245,original
+diagnoses,1.1249044,0.42350653,original
+utilization,0.3449475,0.1298666,original
+medications,0.0846681,0.031876035,original
+labs,0.6538117,0.24614847,original
+age,0.39484328,0.14946729,panel
+demographics and vitals,0.08104127,0.030678043,panel
+diagnoses,1.2393898,0.46916902,panel
+utilization,0.31302917,0.11849669,panel
+medications,0.098814406,0.03740603,panel
+labs,0.5145521,0.19478287,panel
+age,0.399049,0.15275176,panel_w
+demographics and vitals,0.077514425,0.029671703,panel_w
+diagnoses,1.2575971,0.4813949,panel_w
+utilization,0.32134503,0.123007484,panel_w
+medications,0.09111522,0.034877945,panel_w
+labs,0.46578166,0.1782963,panel_w

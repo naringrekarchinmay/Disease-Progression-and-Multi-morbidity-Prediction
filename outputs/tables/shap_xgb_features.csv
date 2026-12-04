@@ -1,0 +1,241 @@
+feature,mean_abs_shap,family,share,rank,rank_min_seed,rank_max_seed,lab_version
+baseline_condition_count,0.4579746,diagnoses,0.1724193,1,1,1,original
+charlson_index,0.44342455,diagnoses,0.16694146,2,2,2,original
+age,0.3802362,age,0.14315216,3,3,3,original
+baseline_visit_count,0.30290073,utilization,0.11403674,4,4,4,original
+lab_unique_test_count,0.21393095,labs,0.0805412,5,5,5,original
+lab_max_glucose_fasting,0.15199767,labs,0.05722442,6,6,6,original
+baseline_dx_anxiety,0.12302845,diagnoses,0.046318024,7,7,7,original
+baseline_dx_hyperlipidemia,0.04332306,diagnoses,0.01631036,8,8,10,original
+lab_abnormal_rate,0.033870313,labs,0.012751571,9,9,12,original
+medication_count,0.029536247,medications,0.011119871,10,8,11,original
+baseline_visit_type_count,0.027289538,utilization,0.010274026,11,11,57,original
+medication_mean_adherence,0.023937933,medications,0.009012206,12,11,13,original
+lab_mean_delta_from_normal,0.023567239,labs,0.008872646,13,12,16,original
+lab_mean_glucose_fasting,0.018810403,labs,0.007081782,14,8,15,original
+bmi,0.018093871,demographics and vitals,0.0068120207,15,13,17,original
+lab_max_potassium,0.015880745,labs,0.005978818,16,14,19,original
+baseline_dx_chronic_kidney_disease,0.01364641,diagnoses,0.0051376307,17,17,24,original
+lab_max_hemoglobin,0.013622129,labs,0.0051284893,18,15,18,original
+baseline_dx_osteoarthritis,0.012867738,diagnoses,0.004844474,19,16,22,original
+lab_mean_total_cholesterol,0.011890973,labs,0.00447674,20,14,39,original
+lab_max_hdl,0.011280148,labs,0.004246775,21,19,26,original
+baseline_specialty_count,0.011246185,utilization,0.0042339885,22,14,41,original
+lab_max_triglycerides,0.011078935,labs,0.004171022,23,19,26,original
+lab_max_total_cholesterol,0.010541675,labs,0.003968753,24,17,36,original
+heart_rate,0.010220863,demographics and vitals,0.0038479732,25,25,37,original
+lab_max_hba1c,0.010188191,labs,0.0038356727,26,25,32,original
+lab_max_wbc,0.0098637855,labs,0.0037135398,27,20,36,original
+lab_max_tsh,0.009814809,labs,0.003695101,28,15,28,original
+baseline_dx_type2_diabetes,0.009746067,diagnoses,0.003669221,29,27,35,original
+lab_mean_potassium,0.009648547,labs,0.0036325061,30,23,30,original
+exercise_level,0.009371577,demographics and vitals,0.003528232,31,26,38,original
+baseline_dx_depression,0.0093284,diagnoses,0.0035119767,32,29,39,original
+lab_max_alt,0.009050668,labs,0.0034074157,33,29,37,original
+lab_mean_tsh,0.008999532,labs,0.0033881639,34,33,50,original
+lab_max_ast,0.00804983,labs,0.0030306177,35,35,42,original
+temperature_f,0.008047379,demographics and vitals,0.003029695,36,30,40,original
+medication_mean_duration_days,0.0080027385,medications,0.0030128886,37,23,37,original
+systolic_bp,0.0075818575,demographics and vitals,0.0028544345,38,31,42,original
+lab_max_ldl,0.0074962582,labs,0.002822208,39,35,46,original
+lab_mean_alt,0.007461559,labs,0.0028091443,40,37,44,original
+medication_unique_count,0.0067659514,medications,0.0025472604,41,41,65,original
+medication_generic_rate,0.0066055334,medications,0.0024868657,42,20,47,original
+lab_mean_hemoglobin,0.006254779,labs,0.002354813,43,31,43,original
+lab_mean_wbc,0.0057129636,labs,0.0021508292,44,34,45,original
+diastolic_bp,0.0056818244,demographics and vitals,0.002139106,45,44,49,original
+lab_mean_sodium,0.0050262325,labs,0.0018922872,46,41,55,original
+smoking_status,0.004841291,demographics and vitals,0.0018226599,47,41,53,original
+lab_max_creatinine,0.004346411,labs,0.0016363465,48,48,56,original
+lab_max_egfr,0.004339939,labs,0.0016339099,49,45,58,original
+baseline_dx_asthma,0.004152457,diagnoses,0.0015633263,50,50,54,original
+med_indication_anxiety,0.0041217622,medications,0.0015517701,51,51,69,original
+lab_mean_creatinine,0.0040352675,labs,0.0015192064,52,30,52,original
+lab_mean_ast,0.003935165,labs,0.0014815195,53,46,60,original
+lab_mean_bnp,0.0037499561,labs,0.0014117918,54,51,62,original
+lab_mean_hba1c,0.003693668,labs,0.0013906002,55,47,56,original
+lab_mean_ldl,0.0035818047,labs,0.0013484857,56,48,68,original
+lab_mean_triglycerides,0.0031802657,labs,0.0011973134,57,54,62,original
+baseline_dx_coronary_artery_disease,0.0028643073,diagnoses,0.0010783607,58,58,63,original
+lab_mean_hdl,0.002763207,labs,0.0010402983,59,52,61,original
+lab_test_count,0.0026327074,labs,0.0009911675,60,22,60,original
+baseline_dx_heart_failure,0.0024225444,diagnoses,0.0009120449,61,61,65,original
+alcohol_use,0.002176672,demographics and vitals,0.0008194783,62,58,70,original
+prior_readmission_rate,0.0020431476,utilization,0.0007692087,63,63,69,original
+lab_mean_egfr,0.0017652527,labs,0.00066458626,64,63,71,original
+med_indication_chronic_kidney_disease,0.0014915906,medications,0.00056155736,65,58,71,original
+med_indication_osteoarthritis,0.0014729333,medications,0.0005545332,66,66,77,original
+prior_mean_los,0.0013777803,utilization,0.00051870977,67,67,74,original
+lab_max_sodium,0.0013552962,labs,0.0005102449,68,42,68,original
+med_indication_hyperlipidemia,0.001333467,medications,0.0005020266,69,32,69,original
+insurance_type,0.0012662514,demographics and vitals,0.00047672115,70,69,82,original
+baseline_dx_hypertension,0.0011406024,diagnoses,0.0004294165,71,44,71,original
+med_indication_asthma,0.0009314079,medications,0.00035065852,72,62,77,original
+baseline_dx_copd,0.00072095613,diagnoses,0.00027142715,73,70,85,original
+med_indication_type2_diabetes,0.00046853605,medications,0.0001763955,74,65,78,original
+lab_mean_troponin_i,0.00039439104,labs,0.00014848121,75,70,80,original
+sex,0.00031853945,demographics and vitals,0.000119924436,76,75,79,original
+baseline_dx_obesity,0.00026427695,diagnoses,9.949557e-05,77,77,85,original
+prior_hospitalization_count,9.011648e-05,utilization,3.3927252e-05,78,74,80,original
+baseline_dx_atrial_fibrillation,0.0,diagnoses,0.0,79,79,84,original
+baseline_dx_hypothyroidism,0.0,diagnoses,0.0,80,75,86,original
+baseline_dx_type1_diabetes,0.0,diagnoses,0.0,81,81,87,original
+lab_max_bnp,0.0,labs,0.0,82,76,82,original
+lab_max_troponin_i,0.0,labs,0.0,83,72,86,original
+medication_indication_count,0.0,medications,0.0,84,84,88,original
+med_indication_atrial_fibrillation,0.0,medications,0.0,85,85,89,original
+med_indication_copd,0.0,medications,0.0,86,79,89,original
+med_indication_coronary_artery_disease,0.0,medications,0.0,87,76,89,original
+med_indication_depression,0.0,medications,0.0,88,64,90,original
+med_indication_heart_failure,0.0,medications,0.0,89,77,90,original
+med_indication_hypertension,0.0,medications,0.0,90,71,91,original
+med_indication_hypothyroidism,0.0,medications,0.0,91,83,91,original
+prior_icu_admission_count,0.0,utilization,0.0,92,92,92,original
+baseline_condition_count,0.5241633,diagnoses,0.19842118,1,1,1,panel
+charlson_index,0.4715359,diagnoses,0.17849915,2,2,2,panel
+age,0.39484328,age,0.14946729,3,3,3,panel
+baseline_visit_count,0.29233435,utilization,0.1106627,4,4,4,panel
+lab_max_glucose_fasting,0.18425268,labs,0.06974855,5,5,5,panel
+baseline_dx_anxiety,0.13547792,diagnoses,0.051284947,6,6,6,panel
+lab_abnormal_rate,0.09004599,labs,0.034086764,7,7,8,panel
+lab_mean_glucose_fasting,0.08026548,labs,0.030384367,8,7,8,panel
+baseline_dx_hyperlipidemia,0.040408626,diagnoses,0.01529662,9,9,11,panel
+medication_count,0.03752417,medications,0.014204714,10,9,10,panel
+lab_mean_delta_from_normal,0.0312986,labs,0.011848034,11,10,11,panel
+medication_mean_adherence,0.023673905,medications,0.0089617185,12,12,12,panel
+bmi,0.021020057,demographics and vitals,0.007957108,13,13,14,panel
+lab_max_hemoglobin,0.017115034,labs,0.0064788684,14,14,17,panel
+baseline_dx_chronic_kidney_disease,0.0148308445,diagnoses,0.005614192,15,15,19,panel
+lab_max_potassium,0.014149171,labs,0.005356146,16,13,16,panel
+baseline_dx_type2_diabetes,0.0139680905,diagnoses,0.0052875984,17,15,23,panel
+exercise_level,0.012815548,demographics and vitals,0.004851305,18,18,23,panel
+lab_mean_wbc,0.011974418,labs,0.0045328964,19,19,28,panel
+baseline_specialty_count,0.011673298,utilization,0.004418908,20,13,40,panel
+baseline_dx_osteoarthritis,0.011455097,diagnoses,0.0043363087,21,16,22,panel
+medication_mean_duration_days,0.01127758,medications,0.0042691096,22,21,28,panel
+lab_max_wbc,0.010844754,labs,0.0041052643,23,23,39,panel
+heart_rate,0.010240674,demographics and vitals,0.0038765906,24,18,24,panel
+lab_mean_potassium,0.009867031,labs,0.0037351488,25,17,25,panel
+smoking_status,0.009434259,demographics and vitals,0.0035713234,26,26,31,panel
+lab_mean_alt,0.008928069,labs,0.003379706,27,21,40,panel
+baseline_dx_depression,0.008927526,diagnoses,0.0033795005,28,26,32,panel
+lab_max_ast,0.008279986,labs,0.0031343752,29,27,36,panel
+baseline_dx_hypertension,0.008233912,diagnoses,0.003116934,30,19,41,panel
+lab_max_alt,0.008233374,labs,0.0031167304,31,30,40,panel
+systolic_bp,0.007952632,demographics and vitals,0.0030104562,32,23,32,panel
+lab_mean_hemoglobin,0.0077542984,labs,0.0029353772,33,27,40,panel
+temperature_f,0.007665549,demographics and vitals,0.0029017811,34,27,34,panel
+diastolic_bp,0.007453281,demographics and vitals,0.0028214275,35,34,37,panel
+lab_mean_creatinine,0.007404603,labs,0.0028030006,36,32,38,panel
+med_indication_anxiety,0.0071112197,medications,0.0026919406,37,27,38,panel
+lab_mean_ast,0.006800868,labs,0.0025744576,38,35,38,panel
+lab_mean_sodium,0.0067168293,labs,0.002542645,39,28,41,panel
+medication_generic_rate,0.006362378,medications,0.002408468,40,24,40,panel
+baseline_visit_type_count,0.0055971425,utilization,0.0021187894,41,41,46,panel
+lab_max_creatinine,0.0054810746,labs,0.002074852,42,39,44,panel
+baseline_dx_asthma,0.004767343,diagnoses,0.00180467,43,42,43,panel
+lab_max_sodium,0.0038486212,labs,0.0014568893,44,43,47,panel
+medication_unique_count,0.003075761,medications,0.0011643243,45,38,65,panel
+med_indication_hyperlipidemia,0.0030393435,medications,0.0011505386,46,44,72,panel
+med_indication_osteoarthritis,0.002547428,medications,0.00096432475,47,47,73,panel
+baseline_dx_heart_failure,0.0020565763,diagnoses,0.00077851367,48,47,48,panel
+sex,0.001875338,demographics and vitals,0.00070990616,49,48,61,panel
+prior_readmission_rate,0.0017808493,utilization,0.0006741376,50,49,54,panel
+prior_mean_los,0.0016435403,utilization,0.00062215957,51,47,54,panel
+med_indication_type2_diabetes,0.0016057414,medications,0.00060785084,52,46,56,panel
+alcohol_use,0.0015590681,demographics and vitals,0.0005901827,53,43,53,panel
+lab_test_count,0.0012912373,labs,0.0004887958,54,44,56,panel
+baseline_dx_obesity,0.001199306,diagnoses,0.00045399534,55,55,64,panel
+insurance_type,0.0010248667,demographics and vitals,0.00038796163,56,47,56,panel
+med_indication_depression,0.0010025132,medications,0.00037949978,57,51,71,panel
+baseline_dx_hypothyroidism,0.00092830847,diagnoses,0.00035140966,58,53,62,panel
+baseline_dx_copd,0.00081291754,diagnoses,0.00030772862,59,57,61,panel
+med_indication_chronic_kidney_disease,0.0006695052,medications,0.0002534401,60,50,70,panel
+baseline_dx_coronary_artery_disease,0.0006241628,diagnoses,0.00023627581,61,53,63,panel
+med_indication_asthma,0.00046460904,medications,0.00017587701,62,51,68,panel
+med_indication_hypothyroidism,0.00027045835,medications,0.00010238157,63,62,73,panel
+med_indication_heart_failure,0.00018978956,medications,7.184453e-05,64,55,72,panel
+baseline_dx_atrial_fibrillation,0.0,diagnoses,0.0,65,61,68,panel
+baseline_dx_type1_diabetes,0.0,diagnoses,0.0,66,63,69,panel
+lab_unique_test_count,0.0,labs,0.0,67,64,70,panel
+medication_indication_count,0.0,medications,0.0,68,66,71,panel
+med_indication_atrial_fibrillation,0.0,medications,0.0,69,67,72,panel
+med_indication_copd,0.0,medications,0.0,70,58,73,panel
+med_indication_coronary_artery_disease,0.0,medications,0.0,71,64,71,panel
+med_indication_hypertension,0.0,medications,0.0,72,58,73,panel
+prior_hospitalization_count,0.0,utilization,0.0,73,50,73,panel
+prior_icu_admission_count,0.0,utilization,0.0,74,74,74,panel
+baseline_condition_count,0.51673967,diagnoses,0.1978025,1,1,2,panel_w
+charlson_index,0.50202465,diagnoses,0.19216974,2,1,2,panel_w
+age,0.399049,age,0.15275176,3,3,3,panel_w
+baseline_visit_count,0.2929627,utilization,0.11214303,4,4,4,panel_w
+lab_max_glucose_fasting,0.17082946,labs,0.06539171,5,5,5,panel_w
+baseline_dx_anxiety,0.13661636,diagnoses,0.0522953,6,6,6,panel_w
+lab_mean_glucose_fasting,0.09389898,labs,0.035943538,7,7,7,panel_w
+lab_mean_delta_from_normal,0.042969465,labs,0.016448257,8,8,8,panel_w
+medication_count,0.03080935,medications,0.011793494,9,9,11,panel_w
+baseline_dx_hyperlipidemia,0.030637005,diagnoses,0.011727522,10,9,10,panel_w
+lab_abnormal_rate,0.027166348,labs,0.010398991,11,10,13,panel_w
+medication_mean_adherence,0.023384424,medications,0.008951311,12,11,12,panel_w
+bmi,0.020370798,demographics and vitals,0.0077977264,13,13,14,panel_w
+baseline_dx_chronic_kidney_disease,0.016536497,diagnoses,0.0063299965,14,14,21,panel_w
+lab_max_hemoglobin,0.016194014,labs,0.0061988975,15,15,17,panel_w
+lab_max_potassium,0.015793405,labs,0.006045549,16,13,16,panel_w
+baseline_visit_type_count,0.01439976,utilization,0.0055120764,17,17,56,panel_w
+exercise_level,0.013289971,demographics and vitals,0.0050872606,18,18,22,panel_w
+lab_mean_creatinine,0.012936986,labs,0.0049521415,19,16,19,panel_w
+baseline_dx_osteoarthritis,0.012535811,diagnoses,0.0047985762,20,18,20,panel_w
+baseline_dx_type2_diabetes,0.01204913,diagnoses,0.00461228,21,16,21,panel_w
+baseline_specialty_count,0.010331885,utilization,0.0039549368,22,12,40,panel_w
+heart_rate,0.010316304,demographics and vitals,0.003948972,23,21,31,panel_w
+lab_mean_wbc,0.010184211,labs,0.0038984085,24,23,27,panel_w
+lab_mean_potassium,0.010067613,labs,0.003853776,25,20,25,panel_w
+lab_mean_alt,0.00999943,labs,0.0038276762,26,19,34,panel_w
+baseline_dx_depression,0.008819148,diagnoses,0.0033758767,27,27,33,panel_w
+lab_mean_sodium,0.008809161,labs,0.003372054,28,22,39,panel_w
+temperature_f,0.008787495,demographics and vitals,0.0033637604,29,26,30,panel_w
+med_indication_anxiety,0.008742015,medications,0.003346351,30,22,46,panel_w
+lab_max_wbc,0.008734961,labs,0.0033436508,31,25,41,panel_w
+medication_mean_duration_days,0.008262942,medications,0.0031629668,32,24,34,panel_w
+lab_max_ast,0.008171444,labs,0.0031279426,33,29,40,panel_w
+med_indication_hyperlipidemia,0.0074089486,medications,0.0028360675,34,34,58,panel_w
+lab_max_alt,0.0072148093,labs,0.0027617528,35,35,39,panel_w
+smoking_status,0.006909312,demographics and vitals,0.0026448118,36,26,43,panel_w
+systolic_bp,0.006896817,demographics and vitals,0.0026400287,37,26,37,panel_w
+diastolic_bp,0.0067851427,demographics and vitals,0.002597281,38,27,38,panel_w
+baseline_dx_hypertension,0.0067827296,diagnoses,0.0025963574,39,24,39,panel_w
+lab_mean_hemoglobin,0.0066542374,labs,0.002547172,40,32,41,panel_w
+lab_mean_ast,0.00637265,labs,0.0024393832,41,34,43,panel_w
+lab_max_creatinine,0.004764979,labs,0.0018239836,42,32,44,panel_w
+baseline_dx_asthma,0.004607373,diagnoses,0.0017636537,43,42,45,panel_w
+lab_max_sodium,0.0033697265,labs,0.0012898957,44,43,46,panel_w
+medication_generic_rate,0.0027766358,medications,0.0010628669,45,28,45,panel_w
+baseline_dx_coronary_artery_disease,0.0026307495,diagnoses,0.0010070232,46,46,55,panel_w
+baseline_dx_heart_failure,0.0025983544,diagnoses,0.0009946226,47,46,48,panel_w
+baseline_dx_obesity,0.0023625742,diagnoses,0.00090436847,48,48,68,panel_w
+med_indication_type2_diabetes,0.002320507,medications,0.0008882656,49,49,60,panel_w
+medication_unique_count,0.002027133,medications,0.0007759651,50,35,52,panel_w
+sex,0.0018822502,demographics and vitals,0.0007205055,51,51,66,panel_w
+alcohol_use,0.0017831832,demographics and vitals,0.0006825837,52,44,52,panel_w
+baseline_dx_copd,0.0016743266,diagnoses,0.00064091454,53,49,60,panel_w
+lab_test_count,0.001649791,labs,0.0006315226,54,45,58,panel_w
+prior_readmission_rate,0.0015439291,utilization,0.0005909998,55,49,55,panel_w
+prior_mean_los,0.0015167467,utilization,0.00058059464,56,49,56,panel_w
+med_indication_osteoarthritis,0.0014190638,medications,0.0005432026,57,57,61,panel_w
+med_indication_depression,0.0010937472,medications,0.0004186749,58,54,72,panel_w
+baseline_dx_hypothyroidism,0.0009826611,diagnoses,0.0003761523,59,57,61,panel_w
+med_indication_chronic_kidney_disease,0.00076448475,medications,0.0002926367,60,50,72,panel_w
+prior_hospitalization_count,0.0005899985,utilization,0.0002258452,61,47,61,panel_w
+med_indication_hypertension,0.0005492098,medications,0.00021023172,62,47,63,panel_w
+insurance_type,0.00049315114,demographics and vitals,0.00018877305,63,47,63,panel_w
+med_indication_asthma,0.00046550744,medications,0.00017819135,64,56,70,panel_w
+med_indication_copd,0.00044536608,medications,0.00017048143,65,56,73,panel_w
+med_indication_heart_failure,0.00035856717,medications,0.00013725573,66,63,72,panel_w
+med_indication_hypothyroidism,0.00028732157,medications,0.000109983666,67,61,73,panel_w
+baseline_dx_atrial_fibrillation,0.0,diagnoses,0.0,68,64,68,panel_w
+baseline_dx_type1_diabetes,0.0,diagnoses,0.0,69,65,69,panel_w
+lab_unique_test_count,0.0,labs,0.0,70,66,70,panel_w
+medication_indication_count,0.0,medications,0.0,71,67,71,panel_w
+med_indication_atrial_fibrillation,0.0,medications,0.0,72,68,72,panel_w
+med_indication_coronary_artery_disease,0.0,medications,0.0,73,64,73,panel_w
+prior_icu_admission_count,0.0,utilization,0.0,74,74,74,panel_w
