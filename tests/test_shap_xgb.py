@@ -95,3 +95,18 @@ print('ok')
     result = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, timeout=300)
     assert result.returncode == 0, result.stderr[-3000:]
     assert result.stdout.strip().endswith("ok")
+
+
+def test_age_band_splits_diagnoses_and_intervals_bracket_the_estimate():
+    rng = np.random.default_rng(0)
+    n = 800
+    values = pd.DataFrame({"age": rng.normal(size=n), "charlson_index": rng.normal(size=n),
+                           "baseline_condition_count": rng.normal(size=n), "baseline_dx_copd": rng.normal(size=n)})
+    margin, risk, age = values.sum(axis=1).to_numpy(), rng.random(n), pd.Series(rng.integers(20, 95, n))
+    from research.shap_xgb import age_band_intervals
+    point = age_band_table(values, margin, risk, age).set_index("age_band")
+    parts = point[["shap_diagnoses: charlson_index", "shap_diagnoses: condition_count", "shap_diagnoses: dx flags"]]
+    np.testing.assert_allclose(parts.sum(axis=1), point["shap_diagnoses"])
+    ci = age_band_intervals(values, margin, risk, age, n_boot=50).set_index("age_band")
+    for col in ["mean_risk", "shap_age", "share_within_0_1_of_half"]:
+        assert ((ci[f"{col}_ci_low"] <= point[col]) & (point[col] <= ci[f"{col}_ci_high"])).all()

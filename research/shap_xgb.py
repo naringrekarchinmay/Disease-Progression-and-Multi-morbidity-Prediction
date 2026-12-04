@@ -84,16 +84,42 @@ def family_importance(features: pd.DataFrame) -> pd.DataFrame:
     return fam.set_index("family").reindex(FAMILIES).fillna(0).reset_index()
 
 
+DIAGNOSIS_PARTS = {"charlson_index": ["charlson_index"], "condition_count": ["baseline_condition_count"]}
+N_BOOT = 500
+
+
 def age_band_table(shap_values: pd.DataFrame, margin: np.ndarray, risk: np.ndarray, age: pd.Series) -> pd.DataFrame:
-    """Per age band: mean signed SHAP by family, mean margin, mean calibrated risk, share near 50%."""
+    """Per age band: mean signed SHAP by family (diagnoses also split into Charlson, condition count and the
+    dx flags), mean margin, mean calibrated risk, share near 50%."""
     by_family = shap_values.T.groupby(shap_values.columns.map(family)).sum().T.reindex(columns=FAMILIES, fill_value=0)
+    for part, cols in DIAGNOSIS_PARTS.items():
+        by_family[f"diagnoses: {part}"] = shap_values.reindex(columns=cols, fill_value=0).sum(axis=1)
+    dx_flags = [c for c in shap_values.columns if c.startswith("baseline_dx_")]
+    by_family["diagnoses: dx flags"] = shap_values[dx_flags].sum(axis=1) if dx_flags else 0.0
     band = pd.cut(age.to_numpy(), AGE_BINS, labels=AGE_LABELS)
     frame = by_family.assign(age_band=band, margin=margin, risk=risk,
                              near_half=(np.abs(risk - 0.5) <= AMBIGUITY_WIDTH).astype(float))
+    parts = [c for c in by_family.columns if c not in FAMILIES]
     out = frame.groupby("age_band", observed=False).agg(
         n=("margin", "size"), mean_margin=("margin", "mean"), mean_risk=("risk", "mean"),
-        share_within_0_1_of_half=("near_half", "mean"), **{f"shap_{f}": (f, "mean") for f in FAMILIES})
+        share_within_0_1_of_half=("near_half", "mean"),
+        **{f"shap_{f}": (f, "mean") for f in FAMILIES + parts})
     return out.reset_index()
+
+
+def age_band_intervals(shap_values: pd.DataFrame, margin: np.ndarray, risk: np.ndarray, age: pd.Series,
+                       n_boot: int = N_BOOT, seed: int = rp.RANDOM_STATE) -> pd.DataFrame:
+    """Patient-bootstrap 95% percentile intervals for every column of `age_band_table`."""
+    rng = np.random.default_rng(seed)
+    draws = []
+    for _ in range(n_boot):
+        rows = rng.integers(0, len(margin), len(margin))
+        draws.append(age_band_table(shap_values.iloc[rows].reset_index(drop=True), margin[rows], risk[rows],
+                                    age.iloc[rows].reset_index(drop=True)))
+    d = pd.concat(draws).drop(columns="n")
+    low = d.groupby("age_band", observed=False).quantile(0.025).add_suffix("_ci_low")
+    high = d.groupby("age_band", observed=False).quantile(0.975).add_suffix("_ci_high")
+    return low.join(high).reset_index()
 
 
 def inner_pipeline(calibrated):
@@ -187,6 +213,7 @@ def main() -> None:
         top42 = set(table.nsmallest(TOP_K, "rank")["feature"])
         overlap = {s: len(top42 & set(ranks[(ranks["seed"] == s) & (ranks["rank"] <= TOP_K)]["feature"]))
                    for s in SEEDS}
+        table["top10_overlap_min_seed"] = min(overlap.values())
         feature_rows.append(table.assign(lab_version=lab_version))
         family_rows.append(family_importance(table).assign(lab_version=lab_version))
         print(f"{lab_version}: n={len(X_test):,} | top-{TOP_K} overlap with seed 42 by seed {overlap} | "
@@ -196,6 +223,12 @@ def main() -> None:
 
         if lab_version == "original":
             bands = age_band_table(values, margin, risk, X_test["age"])
+            bands = bands.merge(age_band_intervals(values, margin, risk, X_test["age"]), on="age_band")
+            base_value = float(np.mean(margin - values.sum(axis=1).to_numpy()))
+            iso = calibrated.calibrated_classifiers_[0].calibrators[0]
+            grid = np.linspace(-3, 3, 6001)
+            crossing = grid[np.argmax(iso.predict(1 / (1 + np.exp(-grid))) >= 0.5)]  # isotonic reads raw probability
+            print(f"SHAP base value {base_value:.3f}; calibrated risk first reaches 50% at margin {crossing:.3f}")
             rp.save_metrics(bands, rp.TABLES_DIR / "shap_xgb_age_bands.csv")
             with pd.option_context("display.width", 220):
                 print(bands.round(3).to_string(index=False))
