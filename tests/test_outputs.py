@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -18,7 +19,14 @@ from src.features import TARGET_COLUMNS
 MODELING_DATASET = PROJECT_ROOT / "data" / "processed" / "modeling_dataset.csv"
 METRICS_TABLE = PROJECT_ROOT / "outputs" / "tables" / "08_all_model_metrics.csv"
 
+# Skip only in a checkout without the data; with the CSVs present a missing artifact still fails.
+needs_data = pytest.mark.skipif(
+    not (PROJECT_ROOT / "data" / "patients.csv").exists(),
+    reason="Raw CSVs not present, so the pipeline outputs cannot exist (they are gitignored).",
+)
 
+
+@needs_data
 def test_modeling_dataset_exists_with_targets():
     assert MODELING_DATASET.exists(), f"Missing {MODELING_DATASET}; run the pipeline features step."
     columns = pd.read_csv(MODELING_DATASET, nrows=0).columns
@@ -35,6 +43,7 @@ def test_saved_model_metrics_exist():
     assert len(metrics) > 0
 
 
+@needs_data
 def test_saved_models_exist():
     models = list((PROJECT_ROOT / "models").glob("*.joblib"))
     assert models, "No saved models found in models/."

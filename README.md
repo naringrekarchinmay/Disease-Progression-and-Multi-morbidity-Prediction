@@ -1,4 +1,82 @@
-# Disease Progression and Multimorbidity Trajectory Prediction
+# Adaptive Measurement Scheduling for Multimorbidity Progression
+
+[![CI](https://github.com/naringrekarchinmay/Disease-Progression-and-Multi-morbidity-Prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/naringrekarchinmay/Disease-Progression-and-Multi-morbidity-Prediction/actions/workflows/ci.yml)
+
+This began as the ISEM 735 project at Harrisburg University (Chinmay Naringrekar; instructor Dr. Siamak Aram). The
+course is finished and the project continues independently.
+It asks whether a predictive model can schedule outpatient lab visits better than a fixed calendar, borrowing
+the smart-sampling idea from wireless sensor networks. The course results are
+frozen at tag `isem735-final` (commit `8c43c38`). For a one-page summary, see [docs/FINDINGS.md](docs/FINDINGS.md).
+
+Four research questions:
+
+- **RQ1.** Do sequence models (time-decay GRU, Transformer) predict multimorbidity progression better than
+  calibrated XGBoost? (No: XGBoost leads in every lab version, with paired bootstrap CIs at seed 42 and the same
+  ordering at all five seeds.)
+- **RQ2.** Does scheduling labs by predictive uncertainty beat a fixed interval at the same spend?
+- **RQ3.** Can a policy learned offline (fitted Q-iteration) beat fixed schedules, and can off-policy
+  evaluation (FQE, importance sampling) tell? Answered in a semi-synthetic simulator with known disease onset.
+- **RQ4.** Does the choice of uncertainty signal move monitoring between patient groups?
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `research/` | Experiment modules and shared helpers (36 Python files), with docstrings describing each, plus notes (`*_notes.md`, `preregistration.md`, `simulator_spec.md`) written as the work ran |
+| `src/` | Shared loading, cleaning, features and event sequences |
+| `tests/` | 227 tests plus 1 expected failure (simulator diabetes prevalence) with the data present, about 75 s; 181 run and 47 skip without it |
+| `outputs/tables/` | Every CSV behind the reported tables (committed) |
+| `outputs/figures/` | Exploratory and audit figures (committed) |
+| `notebooks/`, `app/` | Earlier ANLY 530 coursework (notebooks 01 to 10 and the app; see below) and the ISEM 735 data audit (`11_data_audit.ipynb`) |
+
+## Data
+
+Synthetic data only: Nefedov, S. (2026). *Patient records 100K patients, 15 conditions* (Version 3) [Data set].
+Kaggle. https://www.kaggle.com/datasets/sergionefedov/patient-records-100k-patients-15-conditions
+
+Put the five CSVs (`patients`, `diagnoses`, `lab_results`, `medications`, `outcomes`) in `data/`. They are not
+committed (about 250 MB). Derived data in `data/processed/` and models in `models/` are rebuilt by the code.
+
+## Setup and run
+
+Python 3.12 (tested with 3.12.11, PyTorch 2.14.0, XGBoost 3.3.0, Optuna 4.5.0, scikit-learn 1.9.0, pandas 2.3.3).
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+Run order (from the repository root; PyTorch and XGBoost always run in separate processes):
+
+```bash
+python run_pipeline.py --step features && python run_pipeline.py --step models
+python -m research.data                                                     # leak-free features and sequences
+python -m research.lead_time
+python -m research.calibration && python -m research.gru_model
+python -m research.uncertainty && python -m research.transformer_model
+python -m research.evaluation_spike && python -m research.cost_model
+python -m research.equity && python -m research.equity_xgb                  # RQ4, recorded data
+python -m research.scheduling && python -m research.lab_constraint            # RQ2 masking, three lab versions
+python -m research.seed_runs && python -m research.model_ci                   # five seeds, paired CIs
+python -m research.hparam_torch && python -m research.hparam_xgb              # pre-registered search (torch first)
+python -m research.lab_version_torch && python -m research.lab_version_xgb && python -m research.lab_version_ci
+python -m research.shap_xgb
+python -m research.simulator_validation --patients 100000 && python -m research.simulator_smoke
+python -m research.simulator_sweep && python -m research.simulator_prediction && python -m research.simulator_policy
+python -m research.simulator_mdp && python -m research.simulator_fqi && python -m research.simulator_ope
+python -m research.simulator_sensitivity && python -m research.simulator_sensitivity --analyze
+python -m research.simulator_equity --replicates 0   # repeat per replicate, then --analyze
+```
+
+Seeds: recorded-data split 42 (five-seed checks use model seeds 42 and 1 to 4 on that split); simulator replicate r uses
+42 + 1000r (evaluation) and 43 + 1000r (training); the threshold-policy run also uses seed 44 for threshold calibration.
+
+---
+
+# Earlier coursework: Disease Progression and Multimorbidity Trajectory Prediction (ANLY 530)
+
+The sections below describe the notebook project this repository started as.
 
 This project uses synthetic electronic health record (EHR) data from 2018 to 2024 to predict disease progression and multimorbidity risk at the patient level.
 
