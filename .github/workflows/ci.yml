@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/ci.yml
+      # CPU-only PyTorch; the default Linux wheel pulls in several GB of CUDA libraries.
+      - run: pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+      # Only what the tests import, pinned to the versions the frozen results were tested with.
+      - run: >-
+          pip install numpy==2.4.6 pandas==2.3.3 scikit-learn==1.9.0 scipy==1.18.0 xgboost==3.3.0
+          optuna==4.5.0 joblib==1.5.3 pyarrow==24.0.0 matplotlib==3.11.0 seaborn==0.13.2 pytest==9.1.1
+      # The raw CSVs are not in git, so the tests that need them skip here; -rs lists them.
+      - run: python -m pytest -q -rs
