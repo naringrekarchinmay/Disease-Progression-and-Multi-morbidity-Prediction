@@ -6,7 +6,7 @@ ISEM 735 asks whether a predictive model can schedule outpatient lab visits bett
 
 ## RQ1. Do sequence models predict progression better than XGBoost?
 
-No. With tuned settings, XGBoost has the highest AUROC in all three versions of the lab data, and it stays ahead at all five training seeds.
+No. With tuned settings, XGBoost has the highest AUROC (how well a model ranks who will progress; 0.5 is chance, 1 is perfect) in all three versions of the lab data, and it stays ahead at all five training seeds.
 
 | Lab data | XGBoost | GRU | Transformer | XGBoost minus GRU (95% CI) |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Sources: `research/lab_version_models_notes.md`, `outputs/tables/lab_version_mod
 
 No. On recorded visits, where a schedule can only drop labs, a yearly schedule scored AUROC 0.828 at $39.8 per patient a year. The uncertainty rule nearest that spend scored 0.827 at $37.7. That rule did slightly better than random visits at some budgets (at one, by 0.0022, 95% CI 0.0005 to 0.0039).
 
-In the simulator, neither of two uncertainty rules beat the yearly schedule at matched spend, on detection delay or prediction, at any level of lab informativeness. These runs use default XGBoost settings.
+In the simulator, neither of two uncertainty rules beat the yearly schedule at matched spend, on detection delay or prediction, once labs carry signal. With uninformative labs all are close together. These runs use default XGBoost settings.
 
 Sources: `research/scheduling_notes.md`, `research/ci_notes.md`, `research/sweep_notes.md`.
 
