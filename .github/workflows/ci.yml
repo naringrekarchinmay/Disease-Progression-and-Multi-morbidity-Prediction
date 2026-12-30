@@ -22,5 +22,18 @@ jobs:
       - run: >-
           pip install numpy==2.4.6 pandas==2.3.3 scikit-learn==1.9.0 scipy==1.18.0 xgboost==3.3.0
           optuna==4.5.0 joblib==1.5.3 pyarrow==24.0.0 matplotlib==3.11.0 seaborn==0.13.2 pytest==9.1.1
+          fastapi==0.170.4 uvicorn==0.58.0
       # The raw CSVs are not in git, so the tests that need them skip here; -rs lists them.
       - run: python -m pytest -q -rs
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t risk-service .
+      - run: docker run -d --name risk-service -p 8000:8000 risk-service
+      # Known patients must get their known risks, and a bad request must be refused.
+      - run: python3 -m service.smoke http://127.0.0.1:8000
+      - if: failure()
+        run: docker logs risk-service

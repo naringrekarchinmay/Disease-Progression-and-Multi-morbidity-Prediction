@@ -25,7 +25,8 @@ Four research questions:
 |---|---|
 | `research/` | Experiment modules and shared helpers (38 Python files), with docstrings describing each, plus notes (`*_notes.md`, `preregistration.md`, `simulator_spec.md`) written as the work ran |
 | `src/` | Shared loading, cleaning, features and event sequences |
-| `tests/` | 237 tests plus 1 expected failure (course simulator diabetes prevalence) with the data present, about 75 s; 191 run and 47 skip without it |
+| `service/`, `Dockerfile` | Prediction service and its image (see below) |
+| `tests/` | 250 tests plus 1 expected failure (course simulator diabetes prevalence) with the data present, about 75 s; 203 run and 48 skip without it |
 | `outputs/tables/` | Every CSV behind the reported tables (committed) |
 | `outputs/figures/` | Exploratory and audit figures (committed) |
 | `notebooks/`, `app/` | Earlier ANLY 530 coursework (notebooks 01 to 10 and the app; see below) and the ISEM 735 data audit (`11_data_audit.ipynb`) |
@@ -79,6 +80,31 @@ python -m research.simulator_v2 --validate && python -m research.simulator_v2 --
 
 Seeds: recorded-data split 42 (five-seed checks use model seeds 42 and 1 to 4 on that split); simulator replicate r uses
 42 + 1000r (evaluation) and 43 + 1000r (training); the threshold-policy run also uses seed 44 for threshold calibration.
+
+## Prediction service
+
+A small API that takes a patient's history and returns the risk that they go from at most one condition to two or
+more within three years. **It is trained on synthetic patients and is not for use in care.** Every answer says so.
+
+```bash
+docker build -t risk-service . && docker run -p 8000:8000 risk-service   # or: uvicorn service.app:app
+```
+
+Send a patient to `POST /predict`; `http://localhost:8000/docs` lists the fields, and `service/examples.json` holds two
+sample requests with their expected answers. CI builds the image, starts it and checks those answers.
+
+- **Model:** the calibrated XGBoost of `research/lab_constraint.py` on the eight universal lab tests, unchanged
+  (test AUROC 0.827). `service/model.joblib` is a copy, so the image needs no training data.
+- **Same inputs as training:** the service calls the function that built the training table. Rebuilt from the raw
+  records, 10,412 of the 10,414 test patients get exactly their saved risk. The other two have a creatinine of exactly
+  1.2 that the raw data flags as abnormal.
+- **Refused requests:** two or more conditions already, records older than four years or after the prediction date,
+  medication before its diagnosis, and unknown or out-of-range values.
+- **Charlson index:** the training data has one undated score per patient, which already reflects later diagnoses. The
+  model relies on it: the sample patient's risk goes from 0.34 at score 0 to 0.64 at score 1. A score known today is
+  likely to give too low a risk. Without this input AUROC falls to 0.812.
+  Measured in December 2026 over three seeds, dropping it costs about 0.008 on all tests, 0.015 on the eight-test panel
+  and 0.020 on the constrained panel. The course notes give 0.001, from an earlier check.
 
 ---
 

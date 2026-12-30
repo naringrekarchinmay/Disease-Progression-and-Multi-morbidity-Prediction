@@ -1,0 +1,11 @@
+# The model file needs the library versions it was saved with.
+numpy==2.4.6
+pandas==2.3.3
+scikit-learn==1.9.0
+scipy==1.18.0
+joblib==1.5.3
+# Same library as xgboost, without 90 MB of GPU support.
+xgboost-cpu==3.3.0; sys_platform == "linux"
+xgboost==3.3.0; sys_platform != "linux"
+fastapi==0.170.4
+uvicorn==0.58.0
