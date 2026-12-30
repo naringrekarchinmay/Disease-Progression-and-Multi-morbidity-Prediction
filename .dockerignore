@@ -1,0 +1,5 @@
+# Only what the image needs; data and research files stay out.
+*
+!service/
+!src/
+**/__pycache__

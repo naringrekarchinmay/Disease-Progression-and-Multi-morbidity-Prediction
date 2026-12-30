@@ -1,0 +1,39 @@
+[
+  {
+    "name": "one condition, with labs, medication and an admission",
+    "expected_risk": 0.639279,
+    "request": {
+      "as_of": "2021-12-31",
+      "age": 71, "sex": "F", "bmi": 31.2, "systolic_bp": 146, "diastolic_bp": 88, "heart_rate": 76,
+      "temperature_f": 98.4, "smoking_status": "former", "alcohol_use": "light", "exercise_level": "sedentary",
+      "insurance_type": "medicare", "charlson_index": 1,
+      "diagnoses": [
+        {"visit_date": "2019-05-14", "condition": "hypertension", "visit_type": "outpatient",
+         "provider_specialty": "family_medicine"}
+      ],
+      "lab_visits": [
+        {"test_date": "2019-05-14", "ALT": 28, "AST": 24, "WBC": 7.1, "creatinine": 0.9, "glucose_fasting": 104,
+         "hemoglobin": 13.8, "potassium": 4.2, "sodium": 140},
+        {"test_date": "2021-03-02", "ALT": 33, "AST": 27, "WBC": 7.9, "creatinine": 1.1, "glucose_fasting": 131,
+         "hemoglobin": 13.5, "potassium": 4.4, "sodium": 139}
+      ],
+      "medications": [
+        {"medication": "Lisinopril", "indication": "hypertension", "start_date": "2019-05-14", "duration_days": 90,
+         "adherence_pct": 82, "is_generic": true}
+      ],
+      "admissions": [
+        {"admission_date": "2020-11-08", "length_of_stay_days": 3, "icu_admission": false, "readmitted_30d": false}
+      ]
+    }
+  },
+  {
+    "name": "no records yet",
+    "expected_risk": 0.234568,
+    "request": {
+      "as_of": "2021-12-31",
+      "age": 38, "sex": "M", "bmi": 24.0, "systolic_bp": 118, "diastolic_bp": 76, "heart_rate": 68,
+      "temperature_f": 98.6, "smoking_status": "never", "alcohol_use": "light", "exercise_level": "moderate",
+      "insurance_type": "commercial", "charlson_index": 0
+    }
+  }
+]
