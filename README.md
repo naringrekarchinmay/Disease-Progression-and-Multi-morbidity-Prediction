@@ -103,6 +103,8 @@ sample requests with their expected answers. CI builds the image, starts it and 
 - **Charlson index:** the training data has one undated score per patient, which already reflects later diagnoses. The
   model relies on it: the sample patient's risk goes from 0.34 at score 0 to 0.64 at score 1. A score known today is
   likely to give too low a risk. Without this input AUROC falls to 0.812.
+  Measured in December 2026 over three seeds, dropping it costs about 0.008 on all tests, 0.015 on the eight-test panel
+  and 0.020 on the constrained panel. The course notes give 0.001, from an earlier check.
 
 ---
 

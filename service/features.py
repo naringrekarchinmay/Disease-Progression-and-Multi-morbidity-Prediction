@@ -78,7 +78,7 @@ class Admission(Strict):
 
 class Patient(Strict):
     as_of: date = Field(ge=date(1900, 1, 1), le=date(2100, 1, 1), description="Risk is predicted from this date.")
-    age: int = Field(ge=18, le=110)
+    age: int = Field(ge=18, le=110, description="The training ages are undated and taken as age at the end of 2024.")
     sex: Literal["F", "M"]
     bmi: float = Field(ge=10, le=80)
     systolic_bp: int = Field(ge=60, le=260)
