@@ -38,8 +38,9 @@ The pre-registered sweep found that the learned policy beats every fixed schedul
 
 **Version 2 (December 2026, after the course)** replaces the simulator's lab values with real ones from the CDC's NHANES
 survey. The patients are still synthetic. The failed sanity check now passes, and so does diabetes prevalence. At
-$200 the learned policy still beats every fixed schedule when beta is 1, the level found in undiagnosed adults, and in an
-added run at 0.8. It does not at 0.5. NHANES shows how far labs move but not how early, so real records are still
+$200 the learned policy still beats every fixed schedule when beta is 1, the level found in undiagnosed adults. An
+exploratory run at 0.8, added after seeing those results, agrees. At 0.5 it does not win at every setting, at $200 or at
+$400, and that answer depends on how test noise is modelled. NHANES shows how far labs move but not how early, so real records are still
 needed. See `research/simulator_v2_notes.md`.
 
 Telling from logged data depends on the estimator. **Importance sampling broke down for the learned policies**: at most 27 of 100,000 logged patients matched a policy at every decision. Its median error was 19% (largest 46%). Fitted Q-evaluation had a median error of 3.6% and picked the best policy in all 10 settings, but was off by up to 76% for never measuring, which the logs barely cover. This test used one seed.

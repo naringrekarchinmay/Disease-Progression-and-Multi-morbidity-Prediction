@@ -50,15 +50,19 @@ if it crosses. Version 1's wide noise pushed values over the line. So does the n
 ## Beta 0.8, exploratory
 
 Added after the main results, and recorded in the plan's Deviations table before it produced any result. The repeat
-tests suggest real signal sits near here: 81% of the LDL gap is still there two weeks later, and 94% to 97% for HbA1c and
-glucose. At $200 the learned policy wins at every window and lag level, by $489 to $1,067 with all conditions and
+tests suggest real signal sits near here: 81% of the LDL gap (n = 103) is still there two weeks later, 94%
+for HbA1c (n = 29) and 97% for glucose (n = 28). At $200 the learned policy wins at every window and lag level, by $489 to $1,067 with all conditions and
 $179 to $853 without hyperlipidemia. The switch from losing to winning at $200 therefore lies between beta 0.5 and 0.8.
 
 ## Noise check, base setting only
 
 With the spread between healthy people as the noise, the learned policy wins at beta 0.5 and $200 by $427, where the
-main sweep has it losing by $30. It still does not win at beta 0. **The answer at beta 0.5 depends on how noise is
-modelled.** At beta 1 and 2 the two agree from $200 up.
+main sweep has it losing by $30. **The answer at beta 0.5 depends on how noise is modelled.** At beta 1 and 2 the two
+agree from $200 up.
+
+The learned policy still does not win at beta 0 here, but the flaw the plan predicted does show: measuring every 3
+months cuts the mean detection delay by 2.1 months (16.4 to 14.3) with labs that carry nothing, against 0.01 months
+with repeat-test noise. That supports the main setting.
 
 ## Two weaknesses this exposed
 
@@ -75,6 +79,10 @@ labs then catch disease early. The same happened in version 1 and it is not scor
 ## Limits
 
 - The healthy and undiagnosed groups are defined by one test, on the same cutoff the simulator uses.
+- Repeat-test noise was compared with a published figure for glucose and HbA1c only. A few large swings raise it: with
+  outliers removed, the variation is 4.8% for glucose instead of 5.9%, 2.7% for HbA1c instead of 3.6%, 4.9% for
+  creatinine instead of 6.6%, and 9.3% for LDL instead of 12.8%. eGFR noise is 1.2 times the creatinine figure, not
+  measured. Runs use the larger values and were not repeated with the smaller ones.
 - Differences between healthy people are left out of the main sweep, which makes a rise easier to read than in life.
 - NHANES says how far labs move, not when. How early they move before diagnosis still needs repeated records.
 - BNP, onset timing, lags and costs are as in version 1. The uncertainty rules (RQ2), the off-policy estimators and
