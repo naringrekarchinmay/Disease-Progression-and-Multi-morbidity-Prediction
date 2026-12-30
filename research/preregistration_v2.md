@@ -109,3 +109,4 @@ to the NHANES share. This shows whether the assumed lags are plausible. No param
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-29 | Added beta 0.8 at every window and lag level, three replicates, same rules. **Exploratory**: committed after the main results were seen, and before this run had produced any result. | The learned policy wins robustly at $200 at beta 1 but not at beta 0.5. The repeat tests put real lab signal at about 0.8 (LDL) to 0.97 (glucose), and the grid had no point there. |
