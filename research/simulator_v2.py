@@ -26,6 +26,7 @@ from research.nhanes import CHECKS_CSV, LABS_CSV
 
 OUT = {"within": rp.PROJECT_ROOT / "data" / "processed" / "simulated" / "v2",
        "between": rp.PROJECT_ROOT / "data" / "processed" / "simulated" / "v2_between"}
+EXTRA_BETA = 0.8  # exploratory, added after the main results; see the Deviations table
 SURVEY_MONTH = 60  # January 2023, inside the August 2021 to August 2023 survey
 
 
@@ -84,7 +85,9 @@ def analyze() -> None:
     v1 = pd.read_csv(rp.TABLES_DIR / "simulator_sensitivity.csv")
     v2 = sens.analyze(OUT["within"], "simulator_v2")
     between = sens.analyze(OUT["between"], "simulator_v2_between")
-    for name, table in [("version 1", v1), ("version 2", v2), ("version 2, between-person noise, base only", between)]:
+    extra = sens.analyze(OUT["within"], "simulator_v2_beta08", [EXTRA_BETA])
+    for name, table in [("version 1", v1), ("version 2", v2), ("version 2, between-person noise, base only", between),
+                        ("version 2, beta 0.8 (exploratory)", extra)]:
         print(f"\n{name}: robust wins\n{robust(table).to_string()}")
     main = v2[v2["reward"] != "break-even vs never"].assign(win=wins)
     check = main[(main["beta"] == 0) & (main["lambda"] <= 200)]

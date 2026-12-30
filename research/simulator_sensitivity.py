@@ -153,10 +153,10 @@ def break_even(frames: list[pd.DataFrame], policy: str) -> float:
     return float(c / gain) if gain > 0 else np.inf
 
 
-def analyze(out_dir=None, prefix: str = "simulator_sensitivity") -> pd.DataFrame:
+def analyze(out_dir=None, prefix: str = "simulator_sensitivity", betas=sweep.BETAS) -> pd.DataFrame:
     rows, summaries = [], []
     for factor in FACTORS:
-        for beta in sweep.BETAS:
+        for beta in betas:
             paths = [p for p in (run_path(factor, r, beta, out_dir) for r in REPLICATES) if p.exists()]
             if not paths:
                 continue
