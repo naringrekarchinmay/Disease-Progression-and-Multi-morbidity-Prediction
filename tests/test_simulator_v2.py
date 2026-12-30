@@ -43,3 +43,14 @@ def test_a_win_needs_both_intervals_and_every_level():
                        "wins_by_replicate_interval": r or b == 1.0} for f, a, r in rows for b in (0.5, 1.0)])
     got = v2.robust(t)[200.0].droplevel("reward")
     assert not got[0.5] and got[1.0]
+
+
+def test_committed_results_match_the_notes():
+    main = pd.read_csv(v2.rp.TABLES_DIR / "simulator_v2.csv")
+    main = main[main["reward"] != "break-even vs never"]
+    assert not main.loc[(main["beta"] == 0) & (main["lambda"] <= 200), "adaptive_wins"].astype(bool).any()
+    got = v2.robust(main)
+    assert got.loc[("all conditions", 1.0), 200.0] and got.loc[("without hyperlipidemia", 1.0), 200.0]
+    assert not got.loc[("all conditions", 0.5), 200.0]
+    checks = pd.read_csv(v2.rp.TABLES_DIR / "simulator_v2_validation.csv")
+    assert (checks.loc[checks["scored"] & (checks["beta"] == 0), "passed"] == 1).all()

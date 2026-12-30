@@ -1,6 +1,6 @@
 # Findings
 
-ISEM 735 asks whether a predictive model can schedule outpatient lab visits better than a fixed calendar.
+ISEM 735 asked whether a predictive model can schedule outpatient lab visits better than a fixed calendar.
 
 **All patient data here is synthetic (a Kaggle data set, and a simulator built on it). None of this is clinical evidence.**
 
@@ -36,6 +36,12 @@ The pre-registered sweep found that the learned policy beats every fixed schedul
 
 **One planned sanity check failed.** With uninformative labs (beta 0) the learned policy should not win. With the delay to clinical diagnosis stretched by half, it won by $139 at $200.
 
+**Version 2 (December 2026, after the course)** replaces the simulator's lab values with real ones from the CDC's NHANES
+survey. The patients are still synthetic. The failed sanity check now passes, and so does diabetes prevalence. At
+$200 the learned policy still beats every fixed schedule when beta is 1, the level found in undiagnosed adults, and in an
+added run at 0.8. It does not at 0.5. NHANES shows how far labs move but not how early, so real records are still
+needed. See `research/simulator_v2_notes.md`.
+
 Telling from logged data depends on the estimator. **Importance sampling broke down for the learned policies**: at most 27 of 100,000 logged patients matched a policy at every decision. Its median error was 19% (largest 46%). Fitted Q-evaluation had a median error of 3.6% and picked the best policy in all 10 settings, but was off by up to 76% for never measuring, which the logs barely cover. This test used one seed.
 
 Sources: `research/preregistration.md`, `research/mdp_notes.md`, `research/sensitivity_notes.md`, `outputs/tables/simulator_sensitivity.csv`, `outputs/tables/simulator_ope.csv`.
@@ -50,4 +56,4 @@ Sources: `research/equity_notes.md`, `outputs/tables/equity_measured_share_xgboo
 
 ## Limits
 
-The data generator writes future diagnoses into past records. The medication leak was removed; labs still jump sharply before diagnosis. The simulator also missed its diabetes prevalence target. Sources: `research/leak_notes.md`, `research/lead_time_notes.md`, `research/simulator_validation.md`.
+The data generator writes future diagnoses into past records. The medication leak was removed; labs still jump sharply before diagnosis. The course simulator also missed its diabetes prevalence target (fixed in version 2). Version 2 leaves less disease undiagnosed than the NHANES survey finds. Sources: `research/leak_notes.md`, `research/lead_time_notes.md`, `research/simulator_validation.md`.

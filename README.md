@@ -15,27 +15,32 @@ Four research questions:
   ordering at all five seeds.)
 - **RQ2.** Does scheduling labs by predictive uncertainty beat a fixed interval at the same spend?
 - **RQ3.** Can a policy learned offline (fitted Q-iteration) beat fixed schedules, and can off-policy
-  evaluation (FQE, importance sampling) tell? Answered in a semi-synthetic simulator with known disease onset.
+  evaluation (FQE, importance sampling) tell? Answered in a semi-synthetic simulator with known disease onset,
+  rerun after the course with real lab values from a CDC survey ([notes](research/simulator_v2_notes.md)).
 - **RQ4.** Does the choice of uncertainty signal move monitoring between patient groups?
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `research/` | Experiment modules and shared helpers (36 Python files), with docstrings describing each, plus notes (`*_notes.md`, `preregistration.md`, `simulator_spec.md`) written as the work ran |
+| `research/` | Experiment modules and shared helpers (38 Python files), with docstrings describing each, plus notes (`*_notes.md`, `preregistration.md`, `simulator_spec.md`) written as the work ran |
 | `src/` | Shared loading, cleaning, features and event sequences |
-| `tests/` | 227 tests plus 1 expected failure (simulator diabetes prevalence) with the data present, about 75 s; 181 run and 47 skip without it |
+| `tests/` | 237 tests plus 1 expected failure (course simulator diabetes prevalence) with the data present, about 75 s; 191 run and 47 skip without it |
 | `outputs/tables/` | Every CSV behind the reported tables (committed) |
 | `outputs/figures/` | Exploratory and audit figures (committed) |
 | `notebooks/`, `app/` | Earlier ANLY 530 coursework (notebooks 01 to 10 and the app; see below) and the ISEM 735 data audit (`11_data_audit.ipynb`) |
 
 ## Data
 
-Synthetic data only: Nefedov, S. (2026). *Patient records 100K patients, 15 conditions* (Version 3) [Data set].
+Synthetic patients only: Nefedov, S. (2026). *Patient records 100K patients, 15 conditions* (Version 3) [Data set].
 Kaggle. https://www.kaggle.com/datasets/sergionefedov/patient-records-100k-patients-15-conditions
 
 Put the five CSVs (`patients`, `diagnoses`, `lab_results`, `medications`, `outcomes`) in `data/`. They are not
 committed (about 250 MB). Derived data in `data/processed/` and models in `models/` are rebuilt by the code.
+
+Simulator version 2 also uses real lab values from the public CDC NHANES survey. The summary table it needs is
+committed (`outputs/tables/nhanes_labs.csv`); `python -m research.nhanes --download` fetches the survey files (about
+150 MB) if you want to rebuild it.
 
 ## Setup and run
 
@@ -67,6 +72,9 @@ python -m research.simulator_sweep && python -m research.simulator_prediction &&
 python -m research.simulator_mdp && python -m research.simulator_fqi && python -m research.simulator_ope
 python -m research.simulator_sensitivity && python -m research.simulator_sensitivity --analyze
 python -m research.simulator_equity --replicates 0   # repeat per replicate, then --analyze
+python -m research.simulator_v2 && python -m research.simulator_v2 --beta 0.8   # version 2, real lab values
+python -m research.simulator_v2 --noise between --factors base
+python -m research.simulator_v2 --validate && python -m research.simulator_v2 --analyze
 ```
 
 Seeds: recorded-data split 42 (five-seed checks use model seeds 42 and 1 to 4 on that split); simulator replicate r uses
