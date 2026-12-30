@@ -153,11 +153,11 @@ def break_even(frames: list[pd.DataFrame], policy: str) -> float:
     return float(c / gain) if gain > 0 else np.inf
 
 
-def analyze() -> pd.DataFrame:
+def analyze(out_dir=None, prefix: str = "simulator_sensitivity", betas=sweep.BETAS) -> pd.DataFrame:
     rows, summaries = [], []
     for factor in FACTORS:
-        for beta in sweep.BETAS:
-            paths = [run_path(factor, r, beta) for r in REPLICATES if run_path(factor, r, beta).exists()]
+        for beta in betas:
+            paths = [p for p in (run_path(factor, r, beta, out_dir) for r in REPLICATES) if p.exists()]
             if not paths:
                 continue
             frames = [pd.read_parquet(p) for p in paths]
@@ -172,10 +172,10 @@ def analyze() -> pd.DataFrame:
                              "best_fixed": p, "learned_minus_best": break_even(frames, p),
                              "n_replicates": len(frames)})
     table = pd.DataFrame(rows)
-    rp.save_metrics(table, rp.TABLES_DIR / "simulator_sensitivity.csv")
+    rp.save_metrics(table, rp.TABLES_DIR / f"{prefix}.csv")
     secondary = (pd.concat(summaries).groupby(["factor", "beta", "policy"], sort=False)
                  [["measurements_per_patient_year", "restricted_mean_delay"]].mean().reset_index())
-    rp.save_metrics(secondary, rp.TABLES_DIR / "simulator_sensitivity_secondary.csv")
+    rp.save_metrics(secondary, rp.TABLES_DIR / f"{prefix}_secondary.csv")
     return table
 
 
